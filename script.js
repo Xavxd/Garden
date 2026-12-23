@@ -1,5 +1,25 @@
 const canvas = document.getElementById("canvas");
 const ctx = canvas.getContext('2d');
+const musicButton = document.getElementById("music-button");
+const backgroundMusic = document.getElementById("background-music");
+
+musicButton.addEventListener("click", async () => {
+  if (backgroundMusic.paused) {
+    try {
+      await backgroundMusic.play();
+      musicButton.textContent = "⏸ Pausar música";
+      musicButton.setAttribute("aria-pressed", "true");
+    } catch (error) {
+      musicButton.textContent = "⚠ No se pudo cargar la música";
+      musicButton.setAttribute("aria-pressed", "false");
+      console.error("No se pudo reproducir la canción de fondo:", error);
+    }
+  } else {
+    backgroundMusic.pause();
+    musicButton.textContent = "▶ Reproducir música";
+    musicButton.setAttribute("aria-pressed", "false");
+  }
+});
 
 let windowWidth = window.innerWidth;
 let windowHeight = window.innerHeight;

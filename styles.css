@@ -19,3 +19,26 @@ html,body {
   image-rendering: pixelated;
   image-rendering: crisp-edges;
 }
+
+#music-button {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1;
+  padding: 10px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 8px;
+  background: rgba(10, 10, 22, 0.75);
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+#music-button:hover {
+  background: rgba(10, 10, 22, 0.95);
+}
+
+#music-button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
